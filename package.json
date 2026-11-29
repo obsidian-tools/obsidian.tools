@@ -8,7 +8,11 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "login": "alchemy profile edit --profile personal --reconfigure Cloudflare",
+    "plan": "alchemy plan --profile personal",
+    "deploy": "alchemy deploy --profile personal",
+    "destroy": "alchemy destroy --profile personal"
   },
   "dependencies": {
     "@google/model-viewer": "^4.4.0",
@@ -16,9 +20,16 @@
     "three": "^0.183.2"
   },
   "devDependencies": {
+    "@alchemy.run/cloudflare": "2.0.0-beta.87",
     "@astrojs/check": "^0.9.12",
+    "@effect/platform-node": "4.1.7",
+    "alchemy": "2.0.0-beta.87",
+    "effect": "4.1.7",
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=22.23.4"
   }
 }
