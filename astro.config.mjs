@@ -1,15 +1,14 @@
-export default {
-  // projectRoot: '.',     // Where to resolve all URLs relative to. Useful if you have a monorepo project.
-  // pages: './src/pages',   // Path to Astro components, pages, and data
-  // dist: './dist',       // When running `astro build`, path to final static output
-  // public: './public',   // A folder of static files Astro will copy to the root. Useful for favicons, images, and other files that don’t need processing.
+// @ts-check
+import { defineConfig } from "astro/config";
 
-  buildOptions: {
-    // site: 'http://example.com',           // Your public domain, e.g.: https://my-site.dev/. Used to generate sitemaps and canonical URLs.
-    // sitemap: true,      // Generate sitemap (set to "false" to disable)
+export default defineConfig({
+  site: "https://obsidian.tools",
+  vite: {
+    build: {
+      // @google/model-viewer bundles three.js (~1 MB, ~280 kB gzipped). It is
+      // loaded as a deferred module script with a static poster image shown
+      // until it's ready, so the size warning is expected.
+      chunkSizeWarningLimit: 1200,
+    },
   },
-  devOptions: {
-    // port: 3000,         // The port to run the dev server on.
-    // tailwindConfig: '', // Path to tailwind.config.js if used, e.g. './tailwind.config.js'
-  },
-};
+});

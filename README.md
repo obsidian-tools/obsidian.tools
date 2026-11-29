@@ -1,40 +1,19 @@
-# Welcome to [Astro](https://astro.build)
+# obsidian.tools
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Source for [obsidian.tools](https://obsidian.tools), a small site listing plugins and developer tools for [Obsidian](https://obsidian.md).
 
-## 🚀 Project Structure
+Built with [Astro](https://astro.build) and deployed on Cloudflare Pages (Node version in `.node-version`).
 
-Inside of your Astro project, you'll see the following folders and files:
+## Development
 
-```
-/
-├── public/
-│   ├── robots.txt
-│   └── favicon.ico
-├── src/
-│   ├── components/
-│   │   └── Tour.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
+```sh
+npm install
+npm run dev      # local dev server
+npm run build    # static build to ./dist
+npm run preview  # serve the build
+npm run check    # type-check with astro check
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Adding a tool
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command         | Action                                      |
-|:----------------|:--------------------------------------------|
-| `npm install`   | Installs dependencies                       |
-| `npm run start` | Starts local dev server at `localhost:3000` |
-| `npm run build` | Build your production site to `./dist/`     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://github.com/snowpackjs/astro) or jump into our [Discord server](https://astro.build/chat).
+Edit [`src/data/tools.ts`](src/data/tools.ts); each entry has a `name`, a one-line `description`, and a GitHub `repo` URL.

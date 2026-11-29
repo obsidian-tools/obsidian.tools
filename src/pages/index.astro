@@ -1,68 +1,152 @@
 ---
-import LogoModel from "../components/LogoModel"
+import Base from "../layouts/Base.astro";
+import LogoModel from "../components/LogoModel.astro";
+import { tools } from "../data/tools";
 ---
 
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Obsidian Tools</title>
+<Base>
+  <a class="skip-link" href="#tools">
+    Skip to tools
+  </a>
+  <header>
+    <h1>Obsidian Tools</h1>
+    <LogoModel />
+  </header>
+  <main>
+    <section id="tools" aria-labelledby="tools-heading">
+      <h2 id="tools-heading">Tools</h2>
+      <ul class="tools">
+        {tools.map((tool) => (
+          <li class="tool">
+            <h3>
+              <a href={tool.repo}>{tool.name}</a>
+            </h3>
+            <p>{tool.description}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <p>
+      Made by <a href="https://github.com/just-be-dev">Justin Bennett</a>. Not
+      affiliated with Obsidian.
+    </p>
+  </footer>
+</Base>
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<style>
+  header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
 
-    <link rel="stylesheet" href="/style/global.css" />
-    <link rel="stylesheet" href="/style/home.css" />
+  h1 {
+    font-family: "DM Sans", sans-serif;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: rgb(217, 179, 131);
+    text-align: center;
+    line-height: 1.1;
+    font-size: clamp(3rem, 12vw, 100px);
+    /* Let the logo float up behind the title, as in the original design */
+    margin-bottom: -0.6em;
+    position: relative;
+    z-index: 1;
+  }
 
-    <link rel="preconnect" href="https://fonts.gstatic.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans&display=swap"
-      rel="stylesheet"
-    />
-		<script defer data-domain="obsidian.tools" src="https://plausible.io/js/plausible.js"></script>
-    <style>
-			main {
-				width: 100%;
-			}
-      header {
-        display: flex;
-        flex-direction: column;
-        gap: 1em;
-        align-items: center;
-        position: relative;
-				width: 100%;
-      }
-      h1 {
-        font-family: "DM Sans", sans-serif;
-        text-transform: uppercase;
-        color: rgb(217, 179, 131);
-				text-align: center;
-				margin-bottom: -1.5em;
-				font-size: 100px;
-      }
-			@media screen and (max-width: 600px) {
-				h1 {
-					font-size: 80px;
-					margin-bottom: -1.3em;
-				}
-			}
-      .coming-soon h2 {
-        display: flex;
-        justify-content: center;
-        font-size: 3rem;
-        margin-top: -4rem;
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <header>
-        <h1>Obsidian Tools</h1>
-				<LogoModel/>
-      </header>
-      <div class="coming-soon">
-        <h2>Coming eventually. Maybe.</h2>
-      </div>
-    </main>
-  </body>
-</html>
+  main {
+    max-width: 48rem;
+    margin: 2rem auto 0;
+  }
+
+  h2 {
+    font-family: "DM Sans", sans-serif;
+    font-weight: 500;
+    font-size: clamp(1.5rem, 1rem + 1.25vw, 2rem);
+    margin-bottom: 1.5rem;
+  }
+
+  .tools {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
+  }
+
+  .tool {
+    position: relative;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid rgb(60, 60, 60);
+    border-radius: 0.75rem;
+    background: rgb(30, 30, 30);
+    transition: border-color 150ms ease;
+  }
+
+  .tool:hover,
+  .tool:focus-within {
+    border-color: rgb(217, 179, 131);
+  }
+
+  .tool h3 {
+    font-family: "DM Sans", sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .tool a {
+    color: rgb(217, 179, 131);
+    text-decoration: none;
+  }
+
+  /* Make the whole card clickable */
+  .tool a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .tool a:focus-visible {
+    outline: none;
+  }
+
+  .tool:has(a:focus-visible) {
+    outline: 2px solid rgb(217, 179, 131);
+    outline-offset: 2px;
+  }
+
+  .tool p {
+    color: rgb(190, 190, 190);
+    line-height: 1.5;
+  }
+
+  footer {
+    margin-top: 4rem;
+    text-align: center;
+    color: rgb(150, 150, 150);
+    font-size: 0.875rem;
+  }
+
+  footer a {
+    color: inherit;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -3rem;
+    padding: 0.5rem 1rem;
+    background: rgb(217, 179, 131);
+    color: rgb(22, 22, 22);
+    border-radius: 0.25rem;
+    z-index: 10;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+</style>

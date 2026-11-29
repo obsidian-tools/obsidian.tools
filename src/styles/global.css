@@ -1,0 +1,36 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+:root {
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    Segoe UI,
+    Helvetica,
+    Arial,
+    sans-serif,
+    Apple Color Emoji,
+    Segoe UI Emoji;
+  font-size: clamp(0.875rem, 0.4626rem + 1.0309vw, 1.125rem);
+  color-scheme: dark;
+}
+
+body {
+  padding: 4rem 1.5rem;
+  min-height: 100vh;
+  background: rgb(22, 22, 22);
+  color: rgb(245, 245, 245);
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid rgb(217, 179, 131);
+  outline-offset: 2px;
+}
