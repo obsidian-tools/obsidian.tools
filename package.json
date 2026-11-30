@@ -10,9 +10,9 @@
     "preview": "astro preview",
     "check": "astro check",
     "login": "alchemy profile edit --profile personal --reconfigure Cloudflare",
-    "plan": "alchemy plan --profile personal",
-    "deploy": "alchemy deploy --profile personal",
-    "destroy": "alchemy destroy --profile personal"
+    "plan": "alchemy plan --profile personal --stage prod",
+    "deploy": "alchemy deploy --profile personal --stage prod",
+    "destroy": "alchemy destroy --profile personal --stage prod"
   },
   "dependencies": {
     "@google/model-viewer": "^4.4.0",
