@@ -6,24 +6,60 @@
 }
 
 :root {
-  font-family:
-    -apple-system,
-    BlinkMacSystemFont,
-    Segoe UI,
-    Helvetica,
-    Arial,
-    sans-serif,
-    Apple Color Emoji,
-    Segoe UI Emoji;
-  font-size: clamp(0.875rem, 0.4626rem + 1.0309vw, 1.125rem);
+  /* Palette sampled from the logo model */
+  --crystal-hi: #b4acf2;
+  --crystal: #6a5ad0;
+  --crystal-deep: #3a2496;
+  --gear-hi: #f6c46e;
+  --gear: #e8a94a;
+  --gear-deep: #a8721f;
+
+  --bg: #0f0e14;
+  --surface: rgb(255 255 255 / 0.035);
+  --border: rgb(255 255 255 / 0.08);
+  --text: #ecebf3;
+  --muted: #a3a1b3;
+
+  --font-display: "Unbounded Variable", "Unbounded", system-ui, sans-serif;
+  --font-body: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Helvetica, Arial, sans-serif;
+
+  font-family: var(--font-body);
+  font-size: clamp(0.9375rem, 0.85rem + 0.35vw, 1.0625rem);
   color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+html,
+body {
+  overflow-x: clip;
 }
 
 body {
-  padding: 4rem 1.5rem;
   min-height: 100vh;
-  background: rgb(22, 22, 22);
-  color: rgb(245, 245, 245);
+  background-color: var(--bg);
+  /* A faint dot grid that fades out away from the hero */
+  background-image: radial-gradient(
+    rgb(255 255 255 / 0.07) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+  background-position: center top;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 90% 70% at 50% 0%,
+    transparent 30%,
+    var(--bg) 85%
+  );
+  z-index: -1;
 }
 
 a {
@@ -31,6 +67,12 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid rgb(217, 179, 131);
-  outline-offset: 2px;
+  outline: 2px solid var(--gear);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--crystal-deep);
+  color: white;
 }

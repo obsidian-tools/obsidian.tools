@@ -4,7 +4,9 @@ const alt =
 const fallback = "/assets/obsidian-fallback";
 ---
 
-<div class="model-container">
+<div class="stage">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="floor" aria-hidden="true"></div>
   <model-viewer
     class="logo-model"
     src="/assets/obsidian-tools.glb"
@@ -12,6 +14,7 @@ const fallback = "/assets/obsidian-fallback";
     loading="eager"
     camera-orbit="0deg 90deg 105%"
     interaction-prompt="none"
+    shadow-intensity="0"
     autoplay
   >
     <picture slot="poster">
@@ -41,15 +44,56 @@ const fallback = "/assets/obsidian-fallback";
 </script>
 
 <style>
+  .stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(440px, 78vw);
+    aspect-ratio: 1;
+  }
+
+  /* Purple light behind the crystal, warm gold where the gear sits */
+  .glow {
+    position: absolute;
+    inset: -20%;
+    background:
+      radial-gradient(
+        circle at 50% 45%,
+        rgb(106 90 208 / 0.45),
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse 45% 18% at 50% 68%,
+        rgb(232 169 74 / 0.18),
+        transparent 70%
+      );
+    filter: blur(20px);
+    animation: breathe 6s ease-in-out infinite;
+  }
+
+  /* Soft contact shadow so the model sits on something */
+  .floor {
+    position: absolute;
+    left: 50%;
+    bottom: -2%;
+    width: 40%;
+    height: 6%;
+    translate: -50% 0;
+    border-radius: 50%;
+    background: radial-gradient(rgb(0 0 0 / 0.55), transparent 70%);
+    filter: blur(6px);
+  }
+
   model-viewer {
     --poster-color: transparent;
+    position: relative;
     background-color: transparent;
     display: block;
   }
 
   model-viewer,
   .logo-fallback {
-    width: min(512px, 80vw);
+    width: 100%;
     height: auto;
     aspect-ratio: 1;
   }
@@ -57,5 +101,23 @@ const fallback = "/assets/obsidian-fallback";
   .logo-fallback {
     display: block;
     color: transparent;
+  }
+
+  @keyframes breathe {
+    0%,
+    100% {
+      opacity: 0.85;
+      scale: 1;
+    }
+    50% {
+      opacity: 1;
+      scale: 1.05;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .glow {
+      animation: none;
+    }
   }
 </style>

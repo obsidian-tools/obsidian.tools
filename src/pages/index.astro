@@ -5,134 +5,274 @@ import { tools } from "../data/tools";
 ---
 
 <Base>
-  <a class="skip-link" href="#tools">
-    Skip to tools
-  </a>
-  <header>
-    <h1>Obsidian Tools</h1>
+  <a class="skip-link" href="#tools">Skip to tools</a>
+  <header class="hero">
     <LogoModel />
+    <h1 class="wordmark">
+      <span class="obsidian">Obsidian</span>
+      <span class="tools-word">Tools</span>
+    </h1>
+    <p class="tagline">Plugins and developer tooling for Obsidian.</p>
   </header>
+
   <main>
     <section id="tools" aria-labelledby="tools-heading">
-      <h2 id="tools-heading">Tools</h2>
-      <ul class="tools">
-        {tools.map((tool) => (
-          <li class="tool">
-            <h3>
-              <a href={tool.repo}>{tool.name}</a>
-            </h3>
-            <p>{tool.description}</p>
-          </li>
-        ))}
+      <div class="section-head">
+        <h2 id="tools-heading">The toolbox</h2>
+        <span class="count">{tools.length} projects</span>
+      </div>
+      <ul class="grid">
+        {
+          tools.map((tool) => (
+            <li class="card">
+              <h3>
+                <a href={tool.repo}>
+                  {tool.name}
+                  <span class="arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </a>
+              </h3>
+              <p>{tool.description}</p>
+              <ul class="tags" aria-label="Tags">
+                {tool.tags.map((tag) => (
+                  <li>{tag}</li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
       </ul>
     </section>
   </main>
+
   <footer>
     <p>
-      Made by <a href="https://github.com/just-be-dev">Justin Bennett</a>. Not
-      affiliated with Obsidian.
+      Made by <a href="https://github.com/just-be-dev">Justin Bennett</a> ·
+      <a href="https://github.com/obsidian-tools">GitHub</a> · Not affiliated with
+      Obsidian.
     </p>
   </footer>
 </Base>
 
 <style>
-  header {
+  .hero {
     display: flex;
     flex-direction: column;
     align-items: center;
+    text-align: center;
+    padding: clamp(2rem, 6vw, 4rem) 1.5rem 0;
   }
 
-  h1 {
-    font-family: "DM Sans", sans-serif;
-    font-weight: 500;
-    text-transform: uppercase;
-    color: rgb(217, 179, 131);
-    text-align: center;
-    line-height: 1.1;
-    font-size: clamp(3rem, 12vw, 100px);
-    /* Let the logo float up behind the title, as in the original design */
-    margin-bottom: -0.6em;
-    position: relative;
-    z-index: 1;
+  .wordmark {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.25rem, 1rem + 6vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 0.3em;
+    margin-top: -0.25em;
+    text-wrap: balance;
+  }
+
+  .wordmark span {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    /* Keeps descenders and the gradient from being clipped */
+    padding-bottom: 0.08em;
+  }
+
+  .obsidian {
+    background-image: linear-gradient(
+      160deg,
+      var(--crystal-hi) 10%,
+      var(--crystal) 70%
+    );
+  }
+
+  .tools-word {
+    background-image: linear-gradient(
+      160deg,
+      var(--gear-hi) 10%,
+      var(--gear-deep) 90%
+    );
+  }
+
+  .tagline {
+    margin-top: 1rem;
+    color: var(--muted);
+    font-size: 1.125rem;
   }
 
   main {
-    max-width: 48rem;
-    margin: 2rem auto 0;
+    max-width: 64rem;
+    margin: clamp(3rem, 8vw, 6rem) auto 0;
+    padding: 0 1.5rem;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
   }
 
   h2 {
-    font-family: "DM Sans", sans-serif;
-    font-weight: 500;
-    font-size: clamp(1.5rem, 1rem + 1.25vw, 2rem);
-    margin-bottom: 1.5rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+    letter-spacing: -0.01em;
   }
 
-  .tools {
+  .count {
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .grid {
     list-style: none;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
     gap: 1rem;
   }
 
-  .tool {
+  .card {
     position: relative;
-    padding: 1.25rem 1.5rem;
-    border: 1px solid rgb(60, 60, 60);
-    border-radius: 0.75rem;
-    background: rgb(30, 30, 30);
-    transition: border-color 150ms ease;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.4rem 1.5rem 1.25rem;
+    border-radius: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition:
+      translate 200ms ease,
+      border-color 200ms ease,
+      box-shadow 200ms ease;
   }
 
-  .tool:hover,
-  .tool:focus-within {
-    border-color: rgb(217, 179, 131);
+  /* Crystal-to-gear accent along the top edge */
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: linear-gradient(90deg, var(--crystal), var(--gear));
+    opacity: 0.35;
+    transition: opacity 200ms ease;
   }
 
-  .tool h3 {
-    font-family: "DM Sans", sans-serif;
-    font-size: 1.15rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
+  .card:hover,
+  .card:focus-within {
+    translate: 0 -3px;
+    border-color: rgb(180 172 242 / 0.25);
+    box-shadow:
+      0 10px 30px -10px rgb(106 90 208 / 0.45),
+      0 0 0 1px rgb(232 169 74 / 0.08);
   }
 
-  .tool a {
-    color: rgb(217, 179, 131);
+  .card:hover::before,
+  .card:focus-within::before {
+    opacity: 1;
+  }
+
+  .card h3 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .card a {
     text-decoration: none;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4em;
   }
 
   /* Make the whole card clickable */
-  .tool a::after {
+  .card a::after {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
   }
 
-  .tool a:focus-visible {
+  .card a:focus-visible {
     outline: none;
   }
 
-  .tool:has(a:focus-visible) {
-    outline: 2px solid rgb(217, 179, 131);
-    outline-offset: 2px;
+  .card:has(a:focus-visible) {
+    outline: 2px solid var(--gear);
+    outline-offset: 3px;
   }
 
-  .tool p {
-    color: rgb(190, 190, 190);
-    line-height: 1.5;
+  .arrow {
+    color: var(--gear);
+    font-size: 0.85em;
+    transition: translate 200ms ease;
+  }
+
+  .card:hover .arrow {
+    translate: 2px -2px;
+  }
+
+  .card p {
+    color: var(--muted);
+    flex: 1;
+  }
+
+  .tags {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.4rem;
+  }
+
+  .tags li {
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    color: var(--crystal-hi);
+    background: rgb(106 90 208 / 0.14);
+    border: 1px solid rgb(106 90 208 / 0.25);
+  }
+
+  .tags li:first-child {
+    color: var(--gear-hi);
+    background: rgb(232 169 74 / 0.1);
+    border-color: rgb(232 169 74 / 0.22);
   }
 
   footer {
-    margin-top: 4rem;
+    margin: 5rem auto 0;
+    padding: 2rem 1.5rem 3rem;
     text-align: center;
-    color: rgb(150, 150, 150);
+    color: var(--muted);
     font-size: 0.875rem;
   }
 
   footer a {
-    color: inherit;
+    color: var(--text);
+    text-decoration-color: rgb(255 255 255 / 0.25);
+    text-underline-offset: 3px;
+  }
+
+  footer a:hover {
+    text-decoration-color: var(--gear);
   }
 
   .skip-link {
@@ -140,13 +280,26 @@ import { tools } from "../data/tools";
     left: 1rem;
     top: -3rem;
     padding: 0.5rem 1rem;
-    background: rgb(217, 179, 131);
-    color: rgb(22, 22, 22);
-    border-radius: 0.25rem;
+    background: var(--gear);
+    color: #161616;
+    border-radius: 0.375rem;
     z-index: 10;
+    text-decoration: none;
+    font-weight: 600;
   }
 
   .skip-link:focus {
     top: 1rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card,
+    .arrow {
+      transition: none;
+    }
+    .card:hover,
+    .card:focus-within {
+      translate: none;
+    }
   }
 </style>
