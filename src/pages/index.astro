@@ -17,10 +17,7 @@ import { tools } from "../data/tools";
 
   <main>
     <section id="tools" aria-labelledby="tools-heading">
-      <div class="section-head">
-        <h2 id="tools-heading">The toolbox</h2>
-        <span class="count">{tools.length} projects</span>
-      </div>
+      <h2 id="tools-heading" class="visually-hidden">Tools</h2>
       <ul class="grid">
         {
           tools.map((tool) => (
@@ -48,9 +45,9 @@ import { tools } from "../data/tools";
 
   <footer>
     <p>
-      Made by <a href="https://github.com/just-be-dev">Justin Bennett</a> ·
-      <a href="https://github.com/obsidian-tools">GitHub</a> · Not affiliated with
-      Obsidian.
+      Made by <a href="https://github.com/just-be-dev">Justin Bennett</a>{" · "}
+      <a href="https://github.com/obsidian-tools">GitHub</a>{" · "}Not affiliated
+      with Obsidian.
     </p>
   </footer>
 </Base>
@@ -66,10 +63,11 @@ import { tools } from "../data/tools";
 
   .wordmark {
     font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(2.25rem, 1rem + 6vw, 5rem);
+    font-weight: 600;
+    font-optical-sizing: auto;
+    font-size: clamp(2.75rem, 1.25rem + 6.5vw, 5.75rem);
     line-height: 1;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -114,27 +112,15 @@ import { tools } from "../data/tools";
     padding: 0 1.5rem;
   }
 
-  .section-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--border);
-  }
-
-  h2 {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
-    letter-spacing: -0.01em;
-  }
-
-  .count {
-    color: var(--muted);
-    font-size: 0.875rem;
-    font-variant-numeric: tabular-nums;
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .grid {
@@ -188,7 +174,7 @@ import { tools } from "../data/tools";
 
   .card h3 {
     font-family: var(--font-display);
-    font-size: 1.05rem;
+    font-size: 1.3rem;
     font-weight: 600;
     letter-spacing: -0.01em;
   }
@@ -218,6 +204,8 @@ import { tools } from "../data/tools";
   }
 
   .arrow {
+    font-family: var(--font-body);
+    font-weight: 500;
     color: var(--gear);
     font-size: 0.85em;
     transition: translate 200ms ease;
