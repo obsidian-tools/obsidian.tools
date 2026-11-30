@@ -1,12 +1,32 @@
 ---
 const alt =
   "The obsidian crystal hovering in the center of a slowly oscillating metal gear";
+// Rendered from frame 0 of the animation (2x), so the hand-off to the live
+// model lines up. Regenerate it if the model or camera-orbit changes.
 const fallback = "/assets/obsidian-fallback";
 ---
 
 <div class="stage">
   <div class="glow" aria-hidden="true"></div>
   <div class="floor" aria-hidden="true"></div>
+
+  {/*
+    The poster sits outside the model viewer so we control the hand-off:
+    it stays up until the model has rendered frame 0, then the two cross-fade.
+    Without JS or WebGL the poster simply stays.
+  */}  <picture class="poster">
+    <source srcset={`${fallback}.avif`} type="image/avif" />
+    <source srcset={`${fallback}.webp`} type="image/webp" />
+    <img
+      src={`${fallback}.png`}
+      alt={alt}
+      width="512"
+      height="512"
+      decoding="async"
+      fetchpriority="high"
+    />
+  </picture>
+
   <model-viewer
     class="logo-model"
     src="/assets/obsidian-tools.glb"
@@ -15,19 +35,9 @@ const fallback = "/assets/obsidian-fallback";
     camera-orbit="0deg 90deg 105%"
     interaction-prompt="none"
     shadow-intensity="0"
-    autoplay
+    aria-hidden="true"
   >
-    <picture slot="poster">
-      <source srcset={`${fallback}.avif`} type="image/avif" />
-      <source srcset={`${fallback}.webp`} type="image/webp" />
-      <img
-        class="logo-fallback"
-        src={`${fallback}.png`}
-        alt={alt}
-        width="512"
-        height="512"
-      />
-    </picture>
+    <div slot="poster"></div>
     <div slot="progress-bar"></div>
   </model-viewer>
 </div>
@@ -35,21 +45,83 @@ const fallback = "/assets/obsidian-fallback";
 <script>
   import "@google/model-viewer";
 
-  // Respect reduced-motion preferences by not auto-playing the animation.
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    document
-      .querySelector("model-viewer.logo-model")
-      ?.removeAttribute("autoplay");
+  const FADE_MS = 700;
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  for (const stage of document.querySelectorAll<HTMLElement>(".stage")) {
+    const viewer = stage.querySelector("model-viewer") as
+      | (HTMLElement & {
+          loaded: boolean;
+          currentTime: number;
+          pause(): void;
+          play(): void;
+        })
+      | null;
+    if (!viewer) continue;
+
+    const reveal = () => {
+      // Hold on frame 0, the same frame the poster was rendered from.
+      viewer.pause();
+      viewer.currentTime = 0;
+      // Wait two frames so the canvas has actually painted frame 0.
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          stage.classList.add("is-live");
+          if (!reduceMotion) setTimeout(() => viewer.play(), FADE_MS);
+        }),
+      );
+    };
+
+    if (viewer.loaded) reveal();
+    else viewer.addEventListener("load", reveal, { once: true });
   }
 </script>
 
 <style>
   .stage {
+    --fade: 700ms;
     position: relative;
-    display: grid;
-    place-items: center;
     width: min(440px, 78vw);
     aspect-ratio: 1;
+  }
+
+  .poster,
+  model-viewer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .poster img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    color: transparent;
+    /* Ease the first paint in rather than having it blink on */
+    animation: rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  model-viewer {
+    --poster-color: transparent;
+    background-color: transparent;
+    opacity: 0;
+    transition: opacity var(--fade) ease;
+  }
+
+  .poster {
+    transition: opacity var(--fade) ease;
+  }
+
+  .is-live model-viewer {
+    opacity: 1;
+  }
+
+  .is-live .poster {
+    opacity: 0;
+    pointer-events: none;
   }
 
   /* Purple light behind the crystal, warm gold where the gear sits */
@@ -57,18 +129,16 @@ const fallback = "/assets/obsidian-fallback";
     position: absolute;
     inset: -20%;
     background:
-      radial-gradient(
-        circle at 50% 45%,
-        rgb(106 90 208 / 0.45),
-        transparent 55%
-      ),
+      radial-gradient(circle at 50% 45%, rgb(106 90 208 / 0.45), transparent 55%),
       radial-gradient(
         ellipse 45% 18% at 50% 68%,
         rgb(232 169 74 / 0.18),
         transparent 70%
       );
     filter: blur(20px);
-    animation: breathe 6s ease-in-out infinite;
+    animation:
+      glow-in 900ms ease both,
+      breathe 6s ease-in-out 900ms infinite;
   }
 
   /* Soft contact shadow so the model sits on something */
@@ -84,23 +154,18 @@ const fallback = "/assets/obsidian-fallback";
     filter: blur(6px);
   }
 
-  model-viewer {
-    --poster-color: transparent;
-    position: relative;
-    background-color: transparent;
-    display: block;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+      scale: 0.97;
+    }
   }
 
-  model-viewer,
-  .logo-fallback {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1;
-  }
-
-  .logo-fallback {
-    display: block;
-    color: transparent;
+  @keyframes glow-in {
+    from {
+      opacity: 0;
+    }
   }
 
   @keyframes breathe {
@@ -116,6 +181,10 @@ const fallback = "/assets/obsidian-fallback";
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .stage {
+      --fade: 0ms;
+    }
+    .poster img,
     .glow {
       animation: none;
     }
